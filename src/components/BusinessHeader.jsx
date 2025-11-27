@@ -4,11 +4,17 @@ import { Link } from 'react-router-dom';
 export default function BusinessHeader(){
   return (
     <header className="business-header">
-      <h1>JASARENO'S REFRESHING BEVERAGES AND DESSERTS</h1>
-      <nav>
-        <Link className="nav-link" to="/">HOME</Link>
-        <Link className="nav-link" to="/add">ADD PRODUCT</Link>
-        <Link className="nav-link" to="/cart">CART SUMMARY</Link>
+
+      {/* Title Container */}
+      <div className="title-solid">
+        <h1>JP COMPUTER PARTS AND SUPPLIES</h1>
+      </div>
+
+      {/* Solid Navbar Container */}
+      <nav className="nav-solid">
+        <Link className="nav-link-solid" to="/">HOME</Link>
+        <Link className="nav-link-solid" to="/add">ADD PRODUCT</Link>
+        <Link className="nav-link-solid" to="/cart">CART SUMMARY</Link>
       </nav>
     </header>
   );

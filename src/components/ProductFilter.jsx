@@ -9,7 +9,13 @@ export default function ProductFilter(){
   const categories = ['All', ...Array.from(new Set(products.map(p=>p.category)))];
 
   return (
-    <div style={{maxWidth: 1000, margin: '0 auto', padding: '1rem'}}>
+    <div className="product-section">
+
+      {/* NEW TITLE CONTAINER */}
+      <div className="selection-title-box">
+        <h2 className="filter-title">COMPUTER PARTS SELECTION</h2>
+      </div>
+
       <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', gap:12}}>
         <div>
           <label style={{fontWeight:700, marginRight:8}}>Filter:</label>
@@ -21,9 +27,12 @@ export default function ProductFilter(){
       </div>
 
       <div className="product-container" style={{marginTop:12}}>
-        {products.filter(p => category==='All' ? true : p.category===category).map(p=>(
-          <ProductCard key={p.id} {...p} />
-        ))}
+        {products
+          .filter(p => category==='All' ? true : p.category===category)
+          .map(p => (
+            <ProductCard key={p.id} {...p} />
+          ))
+        }
       </div>
     </div>
   );

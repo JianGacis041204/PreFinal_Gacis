@@ -22,20 +22,83 @@ export default function AddProductPage(){
       quantity: Number(form.quantity)
     };
     addProduct(newProduct);
-    alert('Product added');
+    alert('Product Added Successfully!');
     navigate('/');
   };
 
   return (
-    <form className="add-product-form" onSubmit={handleSubmit}>
-      <h3>Add New Product</h3>
-      <input placeholder="Title" value={form.title} onChange={e=>setForm({...form, title:e.target.value})} />
-      <input placeholder="Image URL" value={form.imgURL} onChange={e=>setForm({...form, imgURL:e.target.value})} />
-      <input placeholder="Category" value={form.category} onChange={e=>setForm({...form, category:e.target.value})} />
-      <textarea placeholder="Description" value={form.description} onChange={e=>setForm({...form, description:e.target.value})} />
-      <input placeholder="Price" type="number" value={form.price} onChange={e=>setForm({...form, price:e.target.value})} />
-      <input placeholder="Quantity" type="number" value={form.quantity} onChange={e=>setForm({...form, quantity:e.target.value})} />
-      <button type="submit">Add Product</button>
-    </form>
+    <div className="frosted-form-container">
+      <h2 className="form-title">➕ Add New Product</h2>
+
+      <form className="add-product-form" onSubmit={handleSubmit}>
+        <table className="form-table">
+          <tbody>
+            <tr>
+              <td>Title:</td>
+              <td>
+                <input 
+                  value={form.title}
+                  onChange={e=>setForm({...form, title:e.target.value})}
+                />
+              </td>
+            </tr>
+
+            <tr>
+              <td>Image URL:</td>
+              <td>
+                <input 
+                  value={form.imgURL}
+                  onChange={e=>setForm({...form, imgURL:e.target.value})}
+                />
+              </td>
+            </tr>
+
+            <tr>
+              <td>Category:</td>
+              <td>
+                <input 
+                  value={form.category}
+                  onChange={e=>setForm({...form, category:e.target.value})}
+                />
+              </td>
+            </tr>
+
+            <tr>
+              <td>Description:</td>
+              <td>
+                <textarea
+                  value={form.description}
+                  onChange={e=>setForm({...form, description:e.target.value})}
+                />
+              </td>
+            </tr>
+
+            <tr>
+              <td>Price (₱):</td>
+              <td>
+                <input 
+                  type="number"
+                  value={form.price}
+                  onChange={e=>setForm({...form, price:e.target.value})}
+                />
+              </td>
+            </tr>
+
+            <tr>
+              <td>Quantity:</td>
+              <td>
+                <input 
+                  type="number"
+                  value={form.quantity}
+                  onChange={e=>setForm({...form, quantity:e.target.value})}
+                />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <button type="submit" className="glow-btn">Add Product</button>
+      </form>
+    </div>
   );
 }
